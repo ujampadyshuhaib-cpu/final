@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f27">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Game Administration | Saadiya Cricket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="college-mark" href="./" aria-label="Saadiya Cricket administration">
+      <span class="mark-symbol" aria-hidden="true">S</span>
+      <span class="college-name">SAADIYA <span>CRICKET ADMINISTRATION</span></span>
+    </a>
+    <div id="admin-identity" class="admin-identity" hidden>
+      <span class="admin-dot"></span><span id="admin-email"></span>
+      <button id="logout-button" class="logout-button" type="button">LOG OUT</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section id="login-view" class="login-panel">
+      <p class="eyebrow">RESTRICTED ACCESS</p>
+      <h1>Game <span>control.</span></h1>
+      <p class="login-intro">Sign in to manage teams and view prediction entries.</p>
+      <form id="login-form">
+        <label class="admin-field"><span>ADMIN EMAIL</span><input id="login-email" type="email" autocomplete="username" maxlength="254" required></label>
+        <label class="admin-field"><span>PASSWORD</span><input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button id="login-button" class="admin-primary-button" type="submit">SIGN IN <span aria-hidden="true">↗</span></button>
+        <p id="login-message" class="admin-message" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="dashboard-title">
+        <div><p class="eyebrow">SAADIYA ARTS AND SCIENCE COLLEGE</p><h1>Match <span>room.</span></h1></div>
+        <span class="dashboard-season"><span class="admin-dot"></span> CRICKET PREDICTION GAME</span>
+      </div>
+      <div id="dashboard-message" class="dashboard-message" role="status" aria-live="polite"></div>
+      <section id="stats-grid" class="stats-grid" aria-label="Prediction statistics">
+        <article class="stat-card total-stat"><span class="stat-label">TOTAL SUPPORTERS</span><strong id="total-count">—</strong><span>all team selections</span></article>
+        <div id="team-stats" class="team-stats"></div>
+      </section>
+
+      <section class="team-management">
+        <div class="admin-section-heading"><div><p class="eyebrow">KEEP THE LINE-UP CURRENT</p><h2>Team names</h2></div><p>Names update everywhere. Existing entries stay with their team.</p></div>
+        <div id="team-editor-list" class="team-editor-list"><div class="admin-loading"><span class="spinner"></span> Loading teams...</div></div>
+      </section>
+
+      <section class="submissions-section">
+        <div class="admin-section-heading"><div><p class="eyebrow">PRIVATE ADMIN VIEW</p><h2>Supporters</h2></div><p id="result-count" class="result-count"></p></div>
+        <form id="filters-form" class="filters-bar">
+          <label class="search-control"><span class="sr-only">Search participants by name</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by student name" maxlength="100"></label>
+          <label class="filter-control"><span class="sr-only">Filter supporters by team</span><select id="team-filter"><option value="">All teams</option></select></label>
+          <button class="filter-button" type="submit">SEARCH</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>STUDENT</th><th>CLASS / COURSE</th><th>TEAM</th><th>SUBMITTED</th></tr></thead>
+            <tbody id="submission-rows"><tr><td class="table-empty" colspan="4">Loading supporter entries...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="page-label">Page 1</span>
+          <div><button id="previous-page" type="button" disabled>← Previous</button><button id="next-page" type="button" disabled>Next →</button></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="admin-footer"><span>SAADIYA ARTS AND SCIENCE COLLEGE</span><span>PRIVATE ADMINISTRATION PORTAL</span></footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f27">
+  <meta name="description" content="Choose your team for the Saadiya Arts and Science College Cricket Prediction Game.">
+  <title>Cricket Prediction Game | Saadiya Arts and Science College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="college-mark" href="./" aria-label="Saadiya Arts and Science College home">
+      <span class="mark-symbol" aria-hidden="true">S</span>
+      <span class="college-name">SAADIYA <span>ARTS &amp; SCIENCE COLLEGE</span></span>
+    </a>
+    <span class="season-label"><span class="live-dot"></span> CAMPUS CRICKET · 2026</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE CAMPUS IS IN PLAY</p>
+        <h1>One campus.<br><span>Four contenders.</span></h1>
+        <p class="hero-description">Back your team and be part of the Saadiya campus cricket excitement. Make your prediction in just a few steps.</p>
+        <a class="scroll-link" href="#prediction-form"><span class="scroll-icon" aria-hidden="true">↓</span> MAKE YOUR PICK</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div>
+        <div class="art-ring ring-one"></div>
+        <div class="art-ring ring-two"></div>
+        <div class="art-pitch"></div>
+        <div class="art-wicket"><i></i><i></i><i></i><b></b></div>
+        <div class="art-ball"></div>
+        <div class="art-caption">PLAY<br>WITH<br>PRIDE</div>
+        <div class="art-stamp">S.A.S.C. <span>✦</span> CRICKET</div>
+      </div>
+      <div class="hero-bottom"><span>SAADIYA ARTS AND SCIENCE COLLEGE</span><span>EST. ON CAMPUS · MADE FOR THE GAME</span></div>
+    </section>
+
+    <section class="entry-section" id="prediction-form">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR CALL, YOUR CREST</p>
+          <h2>Who are you backing?</h2>
+        </div>
+        <p class="section-note">Pick one side. Show your campus colours.</p>
+      </div>
+
+      <div id="team-list" class="team-grid" aria-label="Choose a cricket team">
+        <div class="team-loading" role="status"><span class="spinner"></span> Loading the teams...</div>
+      </div>
+
+      <form id="prediction-form-element" class="participant-form" novalidate>
+        <div class="form-heading">
+          <span class="form-step">01 <span>/ 02</span></span>
+          <h3>Make it official.</h3>
+          <p>Your details are only visible to the game administrators.</p>
+        </div>
+        <div class="form-fields">
+          <label class="field">
+            <span>FULL NAME</span>
+            <input id="student-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="e.g. Aisha Rahman" required>
+          </label>
+          <label class="field">
+            <span>CLASS / COURSE</span>
+            <input id="student-class" name="className" type="text" autocomplete="organization-title" maxlength="40" placeholder="e.g. B.Sc. Computer Science" required>
+          </label>
+          <div class="selected-team" id="selected-team" aria-live="polite">
+            <span class="selected-team-label">YOUR TEAM</span>
+            <span id="selected-team-name">Choose a team above</span>
+          </div>
+          <button class="submit-button" id="submit-button" type="submit" disabled>
+            <span>SUBMIT MY PREDICTION</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="privacy-note"><span aria-hidden="true">◆</span> Your name and class are never shown publicly.</p>
+    </section>
+
+    <section class="how-section">
+      <p class="eyebrow">THAT'S ALL THERE IS TO IT</p>
+      <div class="how-steps">
+        <article><span>01</span><h3>Pick your side</h3><p>Choose the team you believe will come out on top.</p></article>
+        <article><span>02</span><h3>Tell us who you are</h3><p>Share your name and class so your vote can be counted.</p></article>
+        <article><span>03</span><h3>Bring the energy</h3><p>Your support adds to the campus spirit. Enjoy the game.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="college-mark footer-mark" href="./">
+      <span class="mark-symbol" aria-hidden="true">S</span>
+      <span class="college-name">SAADIYA <span>ARTS &amp; SCIENCE COLLEGE</span></span>
+    </a>
+    <p>GOOD GAME. GREAT CAMPUS.</p>
+    <span>© 2026 SAADIYA ARTS AND SCIENCE COLLEGE</span>
+  </footer>
+</body>
+</html>

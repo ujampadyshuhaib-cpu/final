@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Generated frontend build
+frontend/dist/
+
+# Logs and test artifacts
+*.log
+coverage/
+
+# Operating system / editor files
+.DS_Store
+Thumbs.db
+.vscode/
