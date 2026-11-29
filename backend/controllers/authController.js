@@ -5,6 +5,24 @@ const pool = require("../database/db");
 
 const dummyPasswordHash = bcrypt.hashSync("not-a-valid-administrator-password", 12);
 
+// TEMPORARY: hardcoded admin login. Remove this block before going live.
+// Only the bcrypt hash is stored here; the password itself is not in the repository.
+const HARDCODED_ADMIN = Object.freeze({
+  email: "admin@saadiya.com",
+  passwordHash: "$2a$12$x5FZfBMypIZNm0IQOMM35O5c/4B8HhgrDikup7AQTnwnz066s.pbi",
+});
+
+// Sessions reference admin_accounts, so the hardcoded admin needs a row there.
+// The row gets an unknown random password so it cannot sign in once this code is removed.
+async function ensureHardcodedAdmin() {
+  await pool.query(
+    `INSERT INTO admin_accounts (email, password_hash)
+     VALUES ($1, $2)
+     ON CONFLICT (lower(email)) DO NOTHING`,
+    [HARDCODED_ADMIN.email, await bcrypt.hash(randomUUID(), 12)],
+  );
+}
+
 async function login(req, res, next) {
   const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
   const password = typeof req.body?.password === "string" ? req.body.password : "";
@@ -12,6 +30,10 @@ async function login(req, res, next) {
     return res.status(401).json({ error: "Email or password is incorrect." });
   }
   try {
+    const isHardcodedAdmin = email === HARDCODED_ADMIN.email
+      && await bcrypt.compare(password, HARDCODED_ADMIN.passwordHash);
+    if (isHardcodedAdmin) await ensureHardcodedAdmin();
+
     const result = await pool.query(
       `SELECT id, email, password_hash
        FROM admin_accounts
@@ -19,7 +41,7 @@ async function login(req, res, next) {
       [email],
     );
     const admin = result.rows[0];
-    const passwordMatches = await bcrypt.compare(password, admin ? admin.password_hash : dummyPasswordHash);
+    const passwordMatches = isHardcodedAdmin || await bcrypt.compare(password, admin ? admin.password_hash : dummyPasswordHash);
     if (!admin || !passwordMatches) {
       return res.status(401).json({ error: "Email or password is incorrect." });
     }
